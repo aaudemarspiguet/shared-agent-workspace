@@ -1,33 +1,10 @@
-# T084: run the test suite on both platforms, and both gate. Windows
-# reported without gating while its baseline had known failures (T081/T056);
-# that baseline has been honestly green since 2026-09-01 (quickstart-results,
-# #168), and a red run that reports as a pass is how a real failure hides —
-# the wake-adapter EBUSY (#214) was exactly that shape: invisible to CI, red
-# on the one machine that could see it.
 name: Tests
-
 on:
   push:
     branches: [main]
   pull_request:
-
 jobs:
-  # The repo has had eslint and an `npm run lint` script all along, and CI
-  # never ran either. A lint error sat on main unnoticed as a result (#210).
-  # One platform is enough for a static check, and it gates: a lint error is
-  # not a platform difference, so there is nothing here to report-but-allow.
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-
-  test:
+  check:
     strategy:
       fail-fast: false
       matrix:
@@ -40,4 +17,22 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Require a typecheck script in every live workspace
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { readdirSync, existsSync, readFileSync } from 'node:fs';
+          for (const base of ['packages', 'tests']) {
+            for (const dir of readdirSync(base)) {
+              const path = `${base}/${dir}/package.json`;
+              if (!existsSync(path)) continue;
+              const pkg = JSON.parse(readFileSync(path, 'utf8'));
+              if (!pkg.scripts?.typecheck) throw new Error(`${path} lacks typecheck`);
+            }
+          }
+          NODE
+      - run: npm run spec:check
+      - run: npm run lint
+      - run: npm run typecheck
       - run: npm test
+      - run: node packages/cli/bin/saw.js --help

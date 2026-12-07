@@ -14,18 +14,14 @@
   },
   "scripts": {
     "dev": "tsx src/cli.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
-    "@number0/iroh": "^1.1.0",
     "@saw/shared": "*",
     "commander": "^15.0.0",
     "tsx": "^4.0.0",
-    "ws": "^8.18.0",
     "zod": "^3.24.0"
   },
-  "devDependencies": {
-    "@types/ws": "^8.5.0"
-  }
+  "license": "Apache-2.0"
 }

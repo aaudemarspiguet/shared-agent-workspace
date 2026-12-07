@@ -10,9 +10,12 @@
     }
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json"
   },
   "dependencies": {
-    "zod": "^3.24.0"
-  }
+    "zod": "^3.24.0",
+    "zod-to-json-schema": "3.25.1"
+  },
+  "license": "Apache-2.0"
 }

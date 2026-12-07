@@ -157,3 +157,15 @@ Not covered: whether a SAW MCP connector works in Claude Code web without an all
 | S6 Entire coexistence | Installing Entire's CLI | Not started |
 | S7 handoff draft readability | Sample notes | Not started |
 | S8 cloud network reach | — | Done (Runs 1–4). Open: a SAW MCP connector in Claude Code web without an allowlist entry; Codex HTTP secrets |
+
+
+## Follow-ups after the review resolution (2026-12-07)
+
+The historical results above are preserved. Their general conclusions are limited to the tested surfaces/tasks; earlier “confirmed primary store” language does not override the subsequent A5 hosted-store decision.
+
+- **S5 follow-up, local Windows fixture passed:** Claude Code 2.1.337 ran SessionStart and reproduced its synthetic marker. A Stop hook requested one continuation with `stop_hook_active=false`; the second callback saw true and allowed completion. This supersedes the earlier local-login blocker for that fixture, not the cloud/desktop GUI or complete SAW integration gates.
+- **S9, App-only access:** documented installation-token feasibility and live connector checks; exact SAW minimal-scope token proof still unrun. The author selected App-only checks and team-only public-repo notes. [App-access evidence](app-only-access-spike.md).
+- **S10, unsupported-claim checks:** disposable Git status cases; exact existing-validator cases; representative Kysely/SQLite/embedded-PostgreSQL export/import and dialect counterexamples; current online documentation. [Results and limits](stage1-claim-spikes.md).
+- S1 branch-only proxy push is documented but was not exercised here. S8's tracked-log warning is not proof that ignored state behaves identically. Current Codex documentation describes repository refresh/republishing, so the old setup-snapshot incident is not a universal current rule.
+- Cloud network secrets use host-specific mechanisms: Claude header insertion versus Codex placeholder substitution. A configured network secret may also allow its destination. Direct environment-token delivery was observed in S8; live secret-proxy delivery with the real SAW CLI remains a gate.
+- T2/T3/T4, Entire coexistence, plugin release probes, handoff readability and organization/SSO authorization cases are not marked passed by this follow-up.

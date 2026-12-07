@@ -1,0 +1,35 @@
+{
+  "version": "Claude Code 2.1.337",
+  "platform": "win32",
+  "fixture": "C:\\Users\\amogh\\AppData\\Local\\Temp\\saw-stage1-claim-spikes-20261207\\windows-hooks-s_1ra67d",
+  "exit_code": 0,
+  "events": [
+    {
+      "event": "start",
+      "stop_hook_active": null,
+      "hook_event_name": "SessionStart",
+      "platform": "win32",
+      "last_assistant_message": null
+    },
+    {
+      "event": "stop",
+      "stop_hook_active": false,
+      "hook_event_name": "Stop",
+      "platform": "win32",
+      "last_assistant_message": "SAW_SPIKE_START_20261207"
+    },
+    {
+      "event": "stop",
+      "stop_hook_active": true,
+      "hook_event_name": "Stop",
+      "platform": "win32",
+      "last_assistant_message": "SAW_SPIKE_AFTER_STOP"
+    }
+  ],
+  "result": "SAW_SPIKE_AFTER_STOP",
+  "num_turns": 2,
+  "cost_usd": 0.0108538,
+  "permission_denials": [],
+  "stderr": "",
+  "limitations": "Local print-mode Windows CLI only; no cloud/desktop GUI or production SAW hooks tested."
+}

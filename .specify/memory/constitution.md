@@ -1,3 +1,11 @@
+# Applicability during the approved Stage 1 replacement
+
+This file preserves the proof-of-concept's historical rules. Its mandatory MCP connection, tool-call pause/blocking and automatic all-action run-log requirements govern that legacy implementation. The author-approved `docs/designs/saw-intent-notes.md` and appended author decisions govern the Stage 1 replacement: CLI integration, hooks that do not block coding-agent tool calls, and selective outcome-note capture replace those three requirements. Other principles remain in force where consistent with that design. Privacy and visibility follow the approved amendments: shared team-only history, explicit residual private-prose risk and a generic link only on public PRs.
+
+This documentation update does not claim the current proof of concept implements Stage 1. Reconcile remaining historical requirements when replacing their code; preserve the history below for migration context.
+
+---
+
 <!--
 Sync Impact Report (2.1.0)
 - Version change: 2.0.0 -> 2.1.0 (MINOR: guidance materially expanded)
