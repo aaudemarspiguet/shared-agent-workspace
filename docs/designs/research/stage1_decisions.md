@@ -27,7 +27,7 @@
 
 ## Noted for later (not Stage 1 decisions)
 
-- **Desktop app** (author, 2026-12-07). After the web view, possibly wrap it as a desktop app (Tauri or Electron) if it earns its keep: notifications when a handoff lands, an "Open in Claude Code" button that starts the local agent on the right branch, a menu-bar entry. Cheap if the web view comes first, since the wrapper reuses it. Shape idea (author): a small floating companion docked beside Claude Code or the editor, showing the current task's handoff and recent decisions, instead of a separate full window.
+- **Desktop app** (author, 2026-12-07). After the web view, possibly wrap it as a desktop app (Tauri or Electron) if it earns its keep: notifications when a handoff lands, an "Open in Claude Code" button that starts the local agent on the right branch, a menu-bar entry. Cheap if the web view comes first, since the wrapper reuses it. Shape idea (author): a small floating companion docked beside Claude Code or the editor, showing the current task's handoff and recent decisions, alongside the full window (the full window stays for browsing projects; the companion is what makes SAW feel paired with coding).
 
 - **Antigravity** (author, 2026-12-07). Test whether SAW's hooks, CLI and an MCP tool work in Google Antigravity, after Claude Code and Codex.
 

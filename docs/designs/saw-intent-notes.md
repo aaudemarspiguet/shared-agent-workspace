@@ -156,6 +156,7 @@ Stage 1 has five parts. Everything except the hosted instance is in the open cor
 *   That Claude Code cloud sessions run committed hooks when started from the desktop app, not only from claude.ai (S8 tested sessions started from claude.ai).
 *   Stop hook `decision: block` on Windows (spike S5).
 *   SAW's hooks and trailer reading next to Entire's (spike S6); revert A19 if they clash.
+*   How the A18 PR summary comment appears in agent apps' review views (for example Codex's Code Review), and whether their PR chat uses it.
 
 ## Changes from the Concept Brief
 
