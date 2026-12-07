@@ -11,4 +11,6 @@ Hooks do not open transcripts, send requests or persist state. installHooks thro
 ## Verification
 
 From the repository root, run `npm run lint`, `npm run typecheck` and `npm test`.
-These commands describe the required checks; see the milestone report for actual results.
+The summary tests cover status parsing and use scratch Git repositories to check
+branch/HEAD metadata, tracked/untracked changes and exclusion of SAW files.
+See the milestone report for actual results.
