@@ -72,9 +72,25 @@ export const RequestSchema = z
   })
   .strict()
   .superRefine((request, ctx) => {
-    if (request.kind !== "url" && !/^[a-z][a-z0-9+.-]*:\/\//i.test(request.ref)) return;
+    let url: URL;
     try {
-      const url = new URL(request.ref);
+      url = new URL(request.ref);
+    } catch {
+      if (request.kind === "url") {
+        ctx.addIssue({ code: "custom", path: ["ref"], message: "request_url" });
+      }
+      return;
+    }
+    // Use the parser's URL recognition without rewriting the original reference.
+    // Non-URL pointers such as "Meeting: discuss retries" remain valid metadata.
+    if (
+      request.kind !== "url" &&
+      url.protocol !== "http:" &&
+      url.protocol !== "https:" &&
+      !url.href.startsWith(url.protocol + "//")
+    )
+      return;
+    try {
       const secretQuery = [...url.searchParams].some(
         ([key, value]) =>
           /^(?:api[_-]?key|secret|token|password|access_token|authorization)$/i.test(

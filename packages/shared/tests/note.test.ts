@@ -32,6 +32,30 @@ function sample() {
 }
 
 describe("version 1 note format", () => {
+  it.each([
+    " https://user:pass@example.test",
+    "\thttps://user:pass@example.test",
+    "h\tttps://user:pass@example.test",
+    "https:user:pass@example.test",
+    " https://example.test/a?access_token=abc",
+    " http://example.test/a",
+    " ftp://user:pass@example.test/a"
+  ])("rejects parser-recognized unsafe links: %j", (ref) => {
+    for (const kind of ["url", "gh_issue"]) {
+      expect(checkNote({ ...sample(), request: { kind, ref } }).ok).toBe(false);
+    }
+  });
+  it("preserves safe pasted links and non-URL request references exactly", () => {
+    for (const request of [
+      { kind: "gh_issue", ref: " https://example.test/issues/12 " },
+      { kind: "verbal", ref: "Meeting: discuss retries" },
+      { kind: "jira", ref: "SAW-12" }
+    ]) {
+      const result = checkNote({ ...sample(), request });
+      expect(result.ok).toBe(true);
+      if (result.ok) expect(result.note).toMatchObject({ request: { ref: request.ref } });
+    }
+  });
   it("requires only the two explicitly defaulted arrays to default", () => {
     expect(NoteSchema.parse(sample())).toMatchObject({ anchors: [], supersedes: [] });
     const missing: Record<string, unknown> = { ...sample() };
