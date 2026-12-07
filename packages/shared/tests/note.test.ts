@@ -32,6 +32,19 @@ function sample() {
 }
 
 describe("version 1 note format", () => {
+  it.each(["2026-12-07T12:00Z", "2026-12-07T12:00.5Z", "2026-12-07T12:00:00+00:00"])(
+    "rejects non-UTC-RFC3339 timestamp %s",
+    (client_created_at) => {
+      expect(checkNote({ ...sample(), client_created_at }).ok).toBe(false);
+    }
+  );
+  it.each([
+    "2026-12-07T12:00:00Z",
+    "2026-12-07T12:00:00.1Z",
+    "2026-12-07T12:00:00.123456Z"
+  ])("accepts second and fractional-second timestamps %s", (client_created_at) => {
+    expect(checkNote({ ...sample(), client_created_at }).ok).toBe(true);
+  });
   it.each([
     " https://user:pass@example.test",
     "\thttps://user:pass@example.test",

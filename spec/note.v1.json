@@ -44,7 +44,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",
@@ -249,7 +250,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",
@@ -453,7 +455,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",
@@ -662,7 +665,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",
@@ -865,7 +869,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",
@@ -1068,7 +1073,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",
@@ -1271,7 +1277,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",
@@ -1474,7 +1481,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",
@@ -1788,7 +1796,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",
@@ -1970,7 +1979,8 @@
             },
             "client_created_at": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "pattern": "T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
             },
             "alternatives": {
               "type": "array",

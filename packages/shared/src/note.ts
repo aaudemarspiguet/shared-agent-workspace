@@ -18,7 +18,10 @@ export const NoteKindSchema = z.enum(NOTE_KINDS);
 export const UlidSchema = z.string().regex(/^[0-7][0-9A-HJKMNP-TV-Z]{25}$/);
 export const GitShaSchema = z.string().regex(/^[0-9a-f]{40}$/);
 export const Sha256Schema = z.string().regex(/^[0-9a-f]{64}$/);
-export const UtcTimestampSchema = z.string().datetime();
+export const UtcTimestampSchema = z
+  .string()
+  .datetime()
+  .regex(/T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/);
 export const RevisionSchema = z.number().int().min(1).max(Number.MAX_SAFE_INTEGER);
 
 // JSON Schema length is measured in code points; Zod 3's string.max uses UTF-16.
