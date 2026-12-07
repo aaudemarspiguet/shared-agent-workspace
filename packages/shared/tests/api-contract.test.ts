@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
@@ -42,6 +43,21 @@ const note = NoteSchema.parse({
 const stored = { ...note, ...identity, deleted_at: null, visibility: "team" };
 
 describe("shared note API contracts", () => {
+  it.each([
+    "feature./work",
+    "feature/work.",
+    "feature/.hidden",
+    "feature/topic.lock",
+    "feature.lock/work",
+    "feature..topic/work",
+    "main"
+  ])("matches Git branch-name validity for %s", (branch) => {
+    const git = spawnSync("git", ["check-ref-format", "--branch", branch], {
+      encoding: "utf8"
+    });
+    expect(git.error).toBeUndefined();
+    expect(ResolveTaskRequestSchema.safeParse({ branch }).success).toBe(git.status === 0);
+  });
   it("accepts offline proposals and returns a canonical task and immutable alias", () => {
     expect(
       ResolveTaskRequestSchema.parse({ branch: "feature/notes", proposed_task_id: alias })

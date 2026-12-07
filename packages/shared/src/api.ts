@@ -19,17 +19,12 @@ export const BranchSchema = text(1, 250).refine((name) => {
   return (
     name !== "@" &&
     !name.startsWith("-") &&
+    !name.endsWith(".") &&
     !name.includes("..") &&
     !name.includes("@{") &&
     name
       .split("/")
-      .every(
-        (part) =>
-          part !== "" &&
-          !part.startsWith(".") &&
-          !part.endsWith(".") &&
-          !part.endsWith(".lock")
-      )
+      .every((part) => part !== "" && !part.startsWith(".") && !part.endsWith(".lock"))
   );
 }, "branch_name");
 export const ResolveTaskRequestSchema = z
