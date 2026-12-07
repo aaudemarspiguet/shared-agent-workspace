@@ -42,3 +42,35 @@
 - **Open standard (D15).** The format can still be open, but reading notes now needs SAW's server. To keep the open-source story, the server likely has to be open source and self-hostable.
 - **Gains:** no repo clutter; notes can be deleted after a leak (they never enter git history); cross-project search; the agent can query notes mid-task instead of only at session start.
 - **Stage 1 scope grows:** a server, accounts, auth and repo access move into Stage 1.
+
+
+## Approved resolution amendments (2026-12-07)
+
+The original A1–A19 rows above are preserved as the historical author record. The following author-approved amendments govern where they qualify earlier wording. Reviewer proposals are not author decisions until accepted in the walkthrough.
+
+| # | Question | Author's approved choice | Date |
+| --- | --- | --- | --- |
+| A20 | What Stage 1 can promise about private prompt prose | Preserve no transcript/prompt ingestion and the instruction against copying prompts. Enforce schema, caps, code-paste and supported secret checks before upload/outbox; acknowledge ordinary private prose may pass. Audit the pilot and stop on a detected leak. Amends A7/G6's universal prompt-detection promise. | 2026-12-07 |
+| A21 | Shared history, timing and expiration | Keep attributed start/end history shared with authorized teammates for debugging and visibility. Timing is exposed but is not reliable evidence of effort/productivity; no scores/rankings/duration dashboard. Defer automatic history expiration and retention settings until after the pilot. Keep author edit/delete, 14-day unsent outbox expiry and 7-day backup retention as separate policies. Preserves A7/A16 sharing; rejects the resolver's original owner-only/14-day lifecycle proposal. | 2026-12-07 |
+| A22 | Note authority and read access | Notes are untrusted evidence, never instructions or new permissions. Use proper serialization, provenance, bounded SAW reads and host-enforced tool/network/filesystem permissions. Tags are framing, not an enforcement boundary; SAW still does not block coding-agent tools. Test malicious notes with dummy secrets and benign controls. | 2026-12-07 |
+| A23 | Credentials for subsequent GitHub access checks | Prefer App installation credentials; verify GitHub identity once and discard temporary personal access/refresh material. Keep own-user revocable SAW tokens. Require a clean minimal-permission SAW App test before relying on the route; opaque connector probes are insufficient. Clarifies A14/TP5. | 2026-12-07 |
+| A24 | Notes on public repositories | Stage 1 notes and session history are team-only. Actual repository ownership/collaborator/team membership is required; generic public-code read permission is insufficient. | 2026-12-07 |
+| A25 | PR comments on public repositories | Post only a generic authenticated SAW link on public PRs, with no note-derived text or timing/author/count metadata. Private PRs retain the full A18 summary. Reconcile when visibility changes. Explicitly qualifies A18 to preserve A24. | 2026-12-07 |
+
+## Approved additional decision after re-audit (2026-12-07)
+
+| # | Question | Author's approved choice | Date |
+| --- | --- | --- | --- |
+| A26 | What source-note changes mean for current handoffs | **Approved:** source-linked handoffs with deleted or superseded covered revisions have their current stored prose cleared, stop contributing to pickup/PR projection, and expose only an invalidated metadata stub until repaired/replaced from current sources. Another teammate’s authorship does not exempt that controlled copy. Do not fabricate reviewed prose or promise retraction of unrelated/manual/external copies; existing backup retention remains. | 2026-12-07 |
+
+## Tabled for the next EGM brainstorm
+
+The [next-brainstorm notes](next-brainstorm.md) preserve the author's platform, migration, current IntentDiff and desktop-companion ideas. They do not expand Stage 1. Also research a later privacy/shareability classifier: possible JEV assistance, Entire's current approach, PII libraries/APIs and in-house versus external services. No classifier, transcript ingestion or expletive filter is introduced into Stage 1 by this note.
+
+## Evidence calibration
+
+Original reasons such as “most adoption,” a cheap desktop wrapper or universal cloud behavior are historical author rationale, not measured outcomes. The [follow-up claim checks](stage1-claim-spikes.md) qualify those claims without changing A9's license options or the selected Stage 1 components. The author's useful-note hypotheses remain subject to T2/T3/T4.
+
+## Milestone 0 license selection
+
+On 2026-12-07 the author selected **Apache 2.0** from A9's two approved options. The root LICENSE is the official Apache License, Version 2.0 text. Historical A9 rationale is preserved.

@@ -279,7 +279,9 @@ and confirming a correct answer built from stored history.
 
 **Work log**
 
-- **FR-015**: The system MUST create a log entry automatically for every run
+- **FR-015 — retired for Stage 1 (2026-12-07):** See [the approved intent-note design](../../docs/designs/saw-intent-notes.md). Automatic run-log capture is removed. The historical requirement follows for reference.
+
+  The system MUST create a log entry automatically for every run
   of a member's connected coding tool inside the workspace repository — not
   only runs that touch SAW — captured through the tool's own hook points;
   capture MUST NOT depend on the agent choosing to report.

@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-07",
+  "node": "v22.23.3",
+  "platform": "win32",
+  "dependencies": {
+    "kysely": "0.29.9",
+    "pglite": "0.6.2",
+    "zod": "3.25.76"
+  },
+  "limitations": [
+    "Local Windows and embedded PostgreSQL only; no cloud runtime or production PostgreSQL service.",
+    "Representative proposed note storage, not an implemented Stage 1 schema or production migration.",
+    "No adoption or developer-quality experiment is inferred from these synthetic cases."
+  ],
+  "gitStatus": {
+    "fixture": "C:\\Users\\amogh\\AppData\\Local\\Temp\\saw-stage1-claim-spikes-20261207\\git-status-K8wvPO",
+    "cases": [
+      {
+        "name": "ignored untracked",
+        "status": ""
+      },
+      {
+        "name": "ordinary untracked",
+        "status": "?? .saw/untracked.log"
+      },
+      {
+        "name": "tracked despite ignore",
+        "status": "M .saw/tracked.log\n?? .saw/untracked.log"
+      }
+    ],
+    "externalWriteChangedStatus": false,
+    "conclusion": "Not every working-tree write dirties Git status. This does not test Claude cloud end-of-turn UI."
+  },
+  "currentValidator": {
+    "sourceSha256": "defcb2d8bb6aff0ad1229cd9bcd1c74e44bbe851cfc6206fd31db5c2770dc608",
+    "method": "TypeScript types erased from exact source; imported with pinned zod, no logic rewritten",
+    "cases": [
+      {
+        "name": "ordinary private prose",
+        "result": null
+      },
+      {
+        "name": "benign decision",
+        "result": null
+      },
+      {
+        "name": "unified diff",
+        "result": "unified diff markers"
+      },
+      {
+        "name": "long code fence",
+        "result": "code fence with 26 lines"
+      },
+      {
+        "name": "encoded run",
+        "result": "base64 run over 512 chars"
+      }
+    ]
+  },
+  "database": {
+    "postgresEngine": "PostgreSQL 19.0 (PGlite 0.6.2) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+    "sqliteVersion": "3.51.3",
+    "migratedRows": 1000,
+    "exactRowParity": true,
+    "checks": [
+      {
+        "which": "sqlite",
+        "cursorIds": [
+          "n00401",
+          "n00402",
+          "n00403",
+          "n00404",
+          "n00405",
+          "n00406",
+          "n00407",
+          "n00408",
+          "n00409",
+          "n00410",
+          "n00411",
+          "n00412",
+          "n00413",
+          "n00414",
+          "n00415",
+          "n00416",
+          "n00417",
+          "n00418",
+          "n00419",
+          "n00420",
+          "n00421",
+          "n00422",
+          "n00423",
+          "n00424",
+          "n00425",
+          "n00426",
+          "n00427",
+          "n00428",
+          "n00429",
+          "n00430",
+          "n00431",
+          "n00432",
+          "n00433",
+          "n00434",
+          "n00435",
+          "n00436",
+          "n00437",
+          "n00438",
+          "n00439",
+          "n00440",
+          "n00441",
+          "n00442",
+          "n00443",
+          "n00444",
+          "n00445",
+          "n00446",
+          "n00447",
+          "n00448",
+          "n00449",
+          "n00450"
+        ],
+        "fkRejected": true,
+        "duplicateRejected": true,
+        "staleRevisionPreserved": true
+      },
+      {
+        "which": "postgres",
+        "cursorIds": [
+          "n00401",
+          "n00402",
+          "n00403",
+          "n00404",
+          "n00405",
+          "n00406",
+          "n00407",
+          "n00408",
+          "n00409",
+          "n00410",
+          "n00411",
+          "n00412",
+          "n00413",
+          "n00414",
+          "n00415",
+          "n00416",
+          "n00417",
+          "n00418",
+          "n00419",
+          "n00420",
+          "n00421",
+          "n00422",
+          "n00423",
+          "n00424",
+          "n00425",
+          "n00426",
+          "n00427",
+          "n00428",
+          "n00429",
+          "n00430",
+          "n00431",
+          "n00432",
+          "n00433",
+          "n00434",
+          "n00435",
+          "n00436",
+          "n00437",
+          "n00438",
+          "n00439",
+          "n00440",
+          "n00441",
+          "n00442",
+          "n00443",
+          "n00444",
+          "n00445",
+          "n00446",
+          "n00447",
+          "n00448",
+          "n00449",
+          "n00450"
+        ],
+        "fkRejected": true,
+        "duplicateRejected": true,
+        "staleRevisionPreserved": true
+      }
+    ],
+    "dialectCounterexamples": [
+      {
+        "test": "SQLite blob type",
+        "sql": "create table \"counter_blob\" (\"id\" blob)",
+        "postgresAccepted": false,
+        "errorCode": "42704"
+      },
+      {
+        "test": "SQLite autoIncrement",
+        "sql": "create table \"counter_integer\" (\"id\" integer primary key auto_increment)",
+        "postgresAccepted": false,
+        "errorCode": "42601"
+      }
+    ],
+    "conclusion": "The selected text/integer subset works for this representative case. Dialect support alone does not establish unchanged migrations or low migration cost."
+  }
+}
