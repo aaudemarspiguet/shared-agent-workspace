@@ -76,3 +76,17 @@ pass. No author decisions changed; npm remains in use; no push occurred. The new
 patch has not received another independent review. That focused review is the
 remaining pre-push check for this cleanup/format checkpoint. Later product
 milestones and live trials are separate; Linux CI runs after pushing.
+
+## Final review and publication checkpoint
+
+The fresh-context review of e024d79 returned no material findings with complete
+seven-file/diff coverage. The reviewer ran 89 note tests and 18 additional probe
+combinations successfully. The full local Windows checkpoint remains 176 passing
+tests plus lint, workspace types and schema checks. No runtime source changed
+after the review. The final report is preserved under
+[final-review.md](../../reviews/stage1-implementation-2026-12-07/final-review.md).
+
+The cleanup/format checkpoint is ready for a separate draft implementation PR
+stacked on the still-open design PR #235. Linux CI will run after publication.
+Remaining Stage 1 product milestones are separate follow-up PRs, not prerequisites
+for publishing this checkpoint. Existing dependency advisories remain unresolved.

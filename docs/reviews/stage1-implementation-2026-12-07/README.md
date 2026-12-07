@@ -1,8 +1,8 @@
 # Stage 1 implementation adversarial review
 
-Date: 2026-12-07. Status: all four findings repaired with regression tests after author approval.
-A focused re-review at b0bd786 found one malformed-URL regression; its accepted
-follow-up is now implemented and tested. The latest follow-up has not been re-reviewed.
+Date: 2026-12-07. Status: all accepted findings are resolved. A final fresh-context
+review of commit e024d79 returned zero material findings. Windows checks pass;
+Linux CI and later product verification remain separate.
 
 Active implementation checkout: `C:\Users\amogh\.codex\worktrees\saw-stage1\rfc-wt`,
 branch `codex/saw-stage1-shell`. The main project folder is still the older `pr232`
@@ -118,3 +118,13 @@ The author approved the fix. Parse-failure detection now distinguishes actual UR
 prefixes from those prose labels, preserving exact submitted values. All 176 tests,
 lint, workspace typechecks and schema checks pass. No push occurred. The latest
 small compatibility patch still needs its focused review before the final push.
+
+## Final independent review
+
+The [final fresh-context review](final-review.md) covered all seven changed files
+and every diff hunk in commit e024d79. It returned no material findings. The
+reviewer independently passed all 89 note tests and 18 direct probe combinations.
+The full Windows suite previously passed all 176 tests, lint, workspace types
+and schema drift checks. No product code changed after that review. This closes
+the review/fix loop for the cleanup and shared-format checkpoint, not the later
+server/capture/product milestones. This record is a documentation-only commit.
