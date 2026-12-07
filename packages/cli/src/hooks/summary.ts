@@ -1,7 +1,11 @@
 // Reusable local Git metadata helpers. Nothing invokes these from a hook.
 // Transcript parsing and automatic run-log capture were retired.
 import { execFileSync } from "node:child_process";
-import type { RunWhat } from "@saw/shared";
+interface GitMetadata {
+  branch?: string;
+  head?: string;
+  files_changed?: number;
+}
 
 function git(cwd: string, args: string[]): string | undefined {
   try {
@@ -63,7 +67,7 @@ export function countChangedFiles(porcelain: string): number {
 }
 
 /** Collect branch name, head SHA, and the changed-file count. */
-export function gitWhat(cwd: string): Pick<RunWhat, "branch" | "head" | "files_changed"> {
+export function gitWhat(cwd: string): GitMetadata {
   const branch = git(cwd, ["rev-parse", "--abbrev-ref", "HEAD"]);
   const head = git(cwd, ["rev-parse", "HEAD"]);
   // `--untracked-files=all` lists each new file. The default collapses a new

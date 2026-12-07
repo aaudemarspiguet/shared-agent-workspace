@@ -3,7 +3,7 @@
 SAW is being rebuilt around team-visible intent notes. The approved plan is in
 [the Stage 1 design](docs/designs/saw-intent-notes.md).
 
-This checkout implements the runnable-shell milestone. It supports `saw --help`
+This checkout implements the runnable shell and shared note-format milestones. It supports `saw --help`
 and `saw --version`. Note writing, authentication, storage and pickup are future
 milestones. `saw init` reports that setup is unavailable. Old room, relay, daemon,
 MCP, thread and browser commands have been retired and return exit code 2.
@@ -15,6 +15,7 @@ Use Node 22 and npm. From the repository root:
 
 ```sh
 npm ci
+npm run spec:check
 npm run lint
 npm run typecheck
 npm test
@@ -38,8 +39,9 @@ retired product requirements. Directory READMEs describe current code.
 The shell starts no background service, opens no network listener and captures no
 prompt or transcript. Help, version and compatibility hooks write no repository
 state. Configuration and Git metadata helpers are library functions; they are not
-an active product flow. The retained shared validators are legacy helper code to
-be ported in milestone 2. They are not a complete privacy classifier.
+an active product flow. The shared note contract, generated JSON Schema and pre-upload checks are
+implemented. See [the format spec](spec/notes-v1.md). These checks recognize a
+finite set of secret/code patterns; arbitrary personal prose can still pass.
 
 Changes to each code directory must update its README contract. Use short
 sentences, active voice and simple words, as required by the repository constitution.

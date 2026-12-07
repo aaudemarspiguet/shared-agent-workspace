@@ -2,13 +2,24 @@
 
 ## Local interface
 
-messages.ts contains the retained identifier/reference schemas and pasted-content checks. log.ts retains historical validation and redaction helpers. index.ts exports only these two modules.
+`note.ts` defines strict notes, conditional patch shapes, canonical hashes and
+an opaque future-export reader. `note-checks.ts` combines schema/byte checks,
+secret rules and the ported code-paste detector. `redact.ts` counts rejections;
+it never constructs a partially redacted note. `api.ts` distinguishes live,
+deleted and invalidated handoff records and defines task/lookup responses.
+`merge-link.ts` defines revision-bound bindings and merge evidence labels.
+`index.ts` exports these modules.
 
 ## Invariants and side effects
 
-These are legacy helper implementations, not the Stage 1 note contract. There is no automatic log capture. Content heuristics do not establish that arbitrary prose is private or shareable.
+The shared code reads no transcript, file, environment credential or network.
+Writers must use the complete checks before storage/upload. JSON Schema and Zod
+structure checks alone cannot establish privacy, authorization, database
+relationships or the truth of a code association. Hash original requests before
+default expansion or task normalization. Do not serialize raw Zod exceptions
+into an API error or log. Cleared stubs cannot contain normal note prose.
 
 ## Verification
 
-From the repository root, run `npm run lint`, `npm run typecheck` and `npm test`.
-These commands describe the required checks; see the milestone report for actual results.
+From the repository root run `npm run spec:check`, `npm run lint`,
+`npm run typecheck` and `npm test`.
