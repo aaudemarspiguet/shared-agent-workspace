@@ -25,6 +25,8 @@ node packages/cli/bin/saw.js --help
 `npm run build` runs the workspace typechecks. Packages execute source TypeScript
 through `tsx`; this milestone does not produce compiled distribution files.
 CI checks both Windows and Linux. A declared check is not evidence of a completed run.
+The [latest local verification record](docs/implementation/stage1/review-fixes.md)
+distinguishes completed Windows checks from pending Linux and live-service gates.
 
 ## System overview
 
