@@ -1,3 +1,4 @@
+// Legacy validation helpers only; automatic capture is retired. Port in milestone 2.
 // Work log schemas. The work log is the set of RunLogEntry records.
 // Capture is automatic. Agents never write the log themselves.
 import { z } from "zod";

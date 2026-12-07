@@ -2,17 +2,18 @@
   "name": "saw-workspace",
   "private": true,
   "version": "0.1.0",
-  "description": "SAW is a coordination layer for two developers who each use a coding agent.",
+  "description": "SAW Stage 1 intent notes \u2014 implementation in progress.",
   "type": "module",
   "workspaces": [
     "packages/*",
     "tests/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run typecheck",
     "test": "vitest run",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
@@ -24,7 +25,5 @@
     "typescript-eslint": "^8.0.0",
     "vitest": "^3.0.0"
   },
-  "allowScripts": {
-    "better-sqlite3@12.11.1": true
-  }
+  "license": "Apache-2.0"
 }

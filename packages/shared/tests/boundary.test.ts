@@ -2,7 +2,6 @@
 // The constitution requires proof that non-conforming payloads are rejected.
 import { describe, expect, it } from "vitest";
 import {
-  ClientFrameSchema,
   findSmuggledContent,
   MAX_TOOLS_USED_KEYS,
   MAX_WHY_TRIGGER_LENGTH,
@@ -133,23 +132,9 @@ describe("boundary: rejected payloads", () => {
   });
 });
 
-describe("boundary: frame shapes", () => {
-  it("rejects an unknown frame kind", () => {
-    const parsed = ClientFrameSchema.safeParse({ kind: "file_transfer", data: "..." });
-    expect(parsed.success).toBe(false);
-  });
-
-  it("accepts a valid post frame", () => {
-    const parsed = ClientFrameSchema.safeParse({
-      kind: "post",
-      post: { type: "intent", body: "claiming the parser", work_item: "parser" }
-    });
-    expect(parsed.success).toBe(true);
-  });
-});
 
 // A log entry is a member-to-member channel: the peer reads why_trigger back
-// through peer_activity. The CLI fills it with the human's verbatim prompt,
+// through the retired peer_activity surface. The old CLI filled it with the prompt,
 // so it needs the same content check a post gets (T054).
 describe("boundary: log entries", () => {
   const base = {
@@ -375,37 +360,11 @@ describe("boundary: an over-limit field keeps its run (T073)", () => {
     expect(result.redactions[0]?.reason).toBe("content_smuggling");
   });
 
-  it("still refuses a frame with no usable run in it", () => {
-    const noStart = ClientFrameSchema.safeParse({
-      kind: "log_append",
-      entry: { ended_at: base.ended_at, what: {}, why_trigger: "ok" }
-    });
-    expect(noStart.success).toBe(false);
 
-    const badTime = ClientFrameSchema.safeParse({
-      kind: "log_append",
-      entry: { started_at: "yesterday", ended_at: base.ended_at, what: {}, why_trigger: "ok" }
-    });
-    expect(badTime.success).toBe(false);
-  });
-
-  it("accepts the frame for every entry the boundary can repair", () => {
-    const parsed = ClientFrameSchema.safeParse({
-      kind: "log_append",
-      entry: {
-        started_at: base.started_at,
-        ended_at: base.ended_at,
-        what: { tools_used: {}, branch: "b".repeat(300), surprise: "x" },
-        why_trigger: "w".repeat(5000),
-        work_item: "i".repeat(500)
-      }
-    });
-    expect(parsed.success).toBe(true);
-  });
 });
 
 describe("boundary: a payload whose whitespace was collapsed (T080)", () => {
-  /** What `packages/cli/src/daemon/run-context.ts` does to a prompt. */
+  /** Historical normalization input; no current hook reads prompts. */
   const flatten = (text: string): string => text.replace(/\s+/g, " ").trim();
 
   /** The full CLI path: flatten, then cut to the `why_trigger` excerpt cap. */

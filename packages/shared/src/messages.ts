@@ -38,7 +38,7 @@ export const REJECTION_REASONS = [
 export type RejectionReason = (typeof REJECTION_REASONS)[number];
 
 /**
- * A relay-assigned id (thread ids, message ids) is a Crockford-base32 ULID.
+ * A valid id is a Crockford-base32 ULID; clients may mint ids offline.
  * The shape check is strict, so an id field can never carry free text.
  */
 const ULID_RE = /^[0-9A-HJKMNP-TV-Z]{26}$/;

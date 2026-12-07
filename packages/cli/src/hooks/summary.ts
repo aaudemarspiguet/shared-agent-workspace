@@ -1,35 +1,7 @@
-// Run summary mechanics for the Stop hook (T039).
-// Counts and git refs only. File paths and file contents never appear here.
+// Reusable local Git metadata helpers. Nothing invokes these from a hook.
+// Transcript parsing and automatic run-log capture were retired.
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
 import type { RunWhat } from "@saw/shared";
-
-/**
- * Count tool uses per tool name from a Claude Code transcript (JSONL).
- * Lines that do not parse are skipped. The counter never throws.
- */
-export function countToolUses(transcriptText: string): Record<string, number> {
-  const counts: Record<string, number> = {};
-  for (const line of transcriptText.split("\n")) {
-    if (!line.trim()) continue;
-    let entry: unknown;
-    try {
-      entry = JSON.parse(line);
-    } catch {
-      continue;
-    }
-    const message = (entry as { message?: { content?: unknown } }).message;
-    const content = message?.content;
-    if (!Array.isArray(content)) continue;
-    for (const part of content) {
-      const p = part as { type?: string; name?: string };
-      if (p.type === "tool_use" && typeof p.name === "string") {
-        counts[p.name] = (counts[p.name] ?? 0) + 1;
-      }
-    }
-  }
-  return counts;
-}
 
 function git(cwd: string, args: string[]): string | undefined {
   try {
@@ -44,11 +16,9 @@ function git(cwd: string, args: string[]): string | undefined {
 /**
  * The paths SAW writes itself.
  *
- * `saw up` creates `.saw/`, writes the hook entries into
- * `.claude/settings.json`, and appends the ignore lines to `.gitignore`.
- * Git reports all three, so a run that changed nothing else reported
- * several files changed. They are SAW's own footprint, never the work of
- * the run (T078).
+ * Historical installations wrote `.saw/`, `.claude/` and ignore rules.
+ * These paths remain excluded from the retained metadata helper.
+ * The shell does not install or run automatic capture.
  */
 const SAW_OWN_PATHS = [".saw", ".claude", ".gitignore"];
 
@@ -105,17 +75,4 @@ export function gitWhat(cwd: string): Pick<RunWhat, "branch" | "head" | "files_c
     head: head || undefined,
     files_changed: status === undefined ? undefined : countChangedFiles(status)
   };
-}
-
-/** Build the full mechanical "what" for one finished run. */
-export function composeRunWhat(transcriptPath: string | undefined, cwd: string): RunWhat {
-  let counts: Record<string, number> = {};
-  if (transcriptPath) {
-    try {
-      counts = countToolUses(readFileSync(transcriptPath, "utf8"));
-    } catch {
-      counts = {};
-    }
-  }
-  return { tools_used: counts, ...gitWhat(cwd) };
 }
