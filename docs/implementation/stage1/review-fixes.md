@@ -62,3 +62,17 @@ pass and schema drift checks pass. The generated schema is unchanged because the
 repair concerns semantic URL validation. No author decisions changed, and no push
 occurred. This follow-up is a single atomic local fix commit. A fresh-context
 review after this latest repair has not run.
+
+## Pasted-prose compatibility fix
+
+The light review of commit 5c5dbe0 found that pasted non-breaking/em-space prose
+labels could be rejected by the parse-error fallback. The author approved exec.
+Fallback recognition is now limited to web/file scheme prefixes or explicit
+scheme/authority prefixes. Complete-note controls cover the exact pasted prose,
+byte preservation and continued rejection of malformed credential-bearing links.
+
+All 176 tests pass in 13 files. Lint, all workspace types and schema drift checks
+pass. No author decisions changed; npm remains in use; no push occurred. The new
+patch has not received another independent review. That focused review is the
+remaining pre-push check for this cleanup/format checkpoint. Later product
+milestones and live trials are separate; Linux CI runs after pushing.

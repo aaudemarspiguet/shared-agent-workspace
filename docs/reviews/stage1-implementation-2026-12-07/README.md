@@ -109,3 +109,12 @@ references retain their original values. Complete-note fixtures include
 whitespace/control variants, invalid ports and malformed hosts/escapes. All 170
 Windows tests pass, with lint, workspace types and schema drift checks passing.
 No push occurred. The latest follow-up has not had another independent review.
+
+## Pasted-prose compatibility follow-up
+
+The [light review](light-review.md) found a false rejection of verbal references
+beginning with a non-breaking/em space before an ordinary label such as Meeting:.
+The author approved the fix. Parse-failure detection now distinguishes actual URL
+prefixes from those prose labels, preserving exact submitted values. All 176 tests,
+lint, workspace typechecks and schema checks pass. No push occurred. The latest
+small compatibility patch still needs its focused review before the final push.

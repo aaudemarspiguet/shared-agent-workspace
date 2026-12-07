@@ -44,7 +44,9 @@ describe("version 1 note format", () => {
     "h\tttps://user:pass@example.test:bad/issues/1",
     "https:user:pass@example.test:bad/issues/1",
     "https:\\\\user:pass@example.test:bad/issues/1",
-    "ftp://user:pass@example.test:bad/issues/1"
+    "ftp://user:pass@example.test:bad/issues/1",
+    "\u00a0wss:user:pass@example.test:bad/issues/1",
+    "\u00a0custom://user:pass@example.test:bad/issues/1"
   ])("rejects malformed URL references across request kinds: %j", (ref) => {
     for (const kind of ["jira", "linear", "gh_issue", "url", "verbal"]) {
       const result = checkNote({ ...sample(), request: { kind, ref } });
@@ -63,6 +65,10 @@ describe("version 1 note format", () => {
     { kind: "gh_issue", ref: "owner/repo#12" },
     { kind: "verbal", ref: "Working doc: revisit this tomorrow" },
     { kind: "verbal", ref: "Meeting: discuss retries" },
+    { kind: "verbal", ref: "\u00a0Meeting: discuss retries" },
+    { kind: "verbal", ref: "\u2003Meeting: discuss retries" },
+    { kind: "verbal", ref: "\u00a0\u0000Meeting: discuss retries" },
+    { kind: "verbal", ref: "\u2003Reminder: discuss retries" },
     { kind: "url", ref: " https://example.test/issues/12 " }
   ])("retains identifiers, prose and valid pasted links exactly: %j", (request) => {
     const result = checkNote({ ...sample(), request });

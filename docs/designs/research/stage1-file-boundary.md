@@ -1,6 +1,6 @@
 # Stage 1 implementation file boundary
 
-Status: approved implementation boundary, based on 9fe933c plus the README bootstrap. Milestones 0, 1 and 2 are implemented in codex/saw-stage1-shell; server and capture paths remain future work. Windows schema regeneration checks, lint, workspace typechecks and all 170 tests pass after the milestone 2 review fixes; Linux CI is pending. The lists retain phase ownership and historical scope.
+Status: approved implementation boundary, based on 9fe933c plus the README bootstrap. Milestones 0, 1 and 2 are implemented in codex/saw-stage1-shell; server and capture paths remain future work. Windows schema regeneration checks, lint, workspace typechecks and all 176 tests pass after the milestone 2 review fixes; Linux CI is pending. The lists retain phase ownership and historical scope.
 
 ## Remove in the strip milestone
 

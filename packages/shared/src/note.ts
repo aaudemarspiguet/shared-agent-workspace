@@ -83,7 +83,10 @@ export const RequestSchema = z
       const candidate = request.ref
         .replace(/[\t\n\r]/g, "")
         .replace(/^[\s\x00-\x20]+/, ""); // eslint-disable-line no-control-regex
-      if (request.kind === "url" || /^[a-z][a-z0-9+.-]*:/i.test(candidate)) {
+      if (
+        request.kind === "url" ||
+        /^(?:(?:https?|ftp|wss?|file):|[a-z][a-z0-9+.-]*:[/\\]{2})/i.test(candidate)
+      ) {
         ctx.addIssue({ code: "custom", path: ["ref"], message: "request_url" });
       }
       return;
