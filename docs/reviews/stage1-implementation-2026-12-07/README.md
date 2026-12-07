@@ -1,7 +1,8 @@
 # Stage 1 implementation adversarial review
 
 Date: 2026-12-07. Status: all four findings repaired with regression tests after author approval.
-Fresh-context re-review of the repair diff has not run.
+A focused re-review at b0bd786 found one malformed-URL regression; its accepted
+follow-up is now implemented and tested. The latest follow-up has not been re-reviewed.
 
 Active implementation checkout: `C:\Users\amogh\.codex\worktrees\saw-stage1\rfc-wt`,
 branch `codex/saw-stage1-shell`. The main project folder is still the older `pr232`
@@ -98,3 +99,13 @@ checkout and passed a cached clean install, lint, types and all 75 original test
 See [the repair execution record](../../implementation/stage1/review-fixes.md).
 No push or Linux CI run occurred. This is an implementation/test resolution, not
 a claim that the repaired diff received another independent review.
+
+## Follow-up URL parser-error repair
+
+The focused [repair re-review](repair-review.md) found that URL parsing failures
+were accepted for request kinds other than url. The author approved the repair.
+Malformed URL-shaped references now reject across all request kinds; ordinary
+references retain their original values. Complete-note fixtures include
+whitespace/control variants, invalid ports and malformed hosts/escapes. All 170
+Windows tests pass, with lint, workspace types and schema drift checks passing.
+No push occurred. The latest follow-up has not had another independent review.

@@ -13,6 +13,8 @@ deleted and invalidated handoff records and defines task/lookup responses.
 ## Invariants and side effects
 
 The shared code reads no transcript, file, environment credential or network.
+Request checks reject URL-shaped references even when URL parsing fails, across
+all request kinds. Detection does not rewrite submitted reference values.
 Writers must use the complete checks before storage/upload. JSON Schema and Zod
 structure checks alone cannot establish privacy, authorization, database
 relationships or the truth of a code association. Hash original requests before

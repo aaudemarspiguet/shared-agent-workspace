@@ -32,6 +32,43 @@ function sample() {
 }
 
 describe("version 1 note format", () => {
+  it.each([
+    "https://user:pass@example.test:bad/issues/1",
+    "https://user:pass@bad host.test/issues/1",
+    "https://user:pass@%zz.example.test/issues/1",
+    " https://user:pass@example.test:bad/issues/1",
+    "\thttps://user:pass@example.test:bad/issues/1",
+    "\u0000\u001fhttps://user:pass@example.test:bad/issues/1",
+    "\u00a0\u0000https://user:pass@example.test:bad/issues/1",
+    "\u2003https://user:pass@example.test:bad/issues/1",
+    "h\tttps://user:pass@example.test:bad/issues/1",
+    "https:user:pass@example.test:bad/issues/1",
+    "https:\\\\user:pass@example.test:bad/issues/1",
+    "ftp://user:pass@example.test:bad/issues/1"
+  ])("rejects malformed URL references across request kinds: %j", (ref) => {
+    for (const kind of ["jira", "linear", "gh_issue", "url", "verbal"]) {
+      const result = checkNote({ ...sample(), request: { kind, ref } });
+      expect(result).toMatchObject({
+        ok: false,
+        error: "invalid_note",
+        issues: [{ field: "request.ref", rule: "request_url", category: "schema" }]
+      });
+      expect(JSON.stringify(result)).not.toContain("user:pass");
+      expect(JSON.stringify(result)).not.toContain("example.test");
+    }
+  });
+  it.each([
+    { kind: "jira", ref: "SAW-12" },
+    { kind: "linear", ref: "ENG-12" },
+    { kind: "gh_issue", ref: "owner/repo#12" },
+    { kind: "verbal", ref: "Working doc: revisit this tomorrow" },
+    { kind: "verbal", ref: "Meeting: discuss retries" },
+    { kind: "url", ref: " https://example.test/issues/12 " }
+  ])("retains identifiers, prose and valid pasted links exactly: %j", (request) => {
+    const result = checkNote({ ...sample(), request });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.note).toMatchObject({ request });
+  });
   it.each(["2026-12-07T12:00Z", "2026-12-07T12:00.5Z", "2026-12-07T12:00:00+00:00"])(
     "rejects non-UTC-RFC3339 timestamp %s",
     (client_created_at) => {

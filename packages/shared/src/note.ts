@@ -79,7 +79,11 @@ export const RequestSchema = z
     try {
       url = new URL(request.ref);
     } catch {
-      if (request.kind === "url") {
+      // Ignore pasted whitespace/controls for detection only; retain the original ref.
+      const candidate = request.ref
+        .replace(/[\t\n\r]/g, "")
+        .replace(/^[\s\x00-\x20]+/, ""); // eslint-disable-line no-control-regex
+      if (request.kind === "url" || /^[a-z][a-z0-9+.-]*:/i.test(candidate)) {
         ctx.addIssue({ code: "custom", path: ["ref"], message: "request_url" });
       }
       return;

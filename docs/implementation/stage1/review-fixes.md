@@ -44,5 +44,21 @@ Windows, Node 22:
 - No implementation files remain outside their intended commits.
 
 Linux CI and later live-service/product gates remain pending. Existing dependency
-advisories remain unresolved. The repaired diff has not received a new independent
-Goldfish review; that is the next EGM step before the final push.
+advisories remain unresolved. The initial repair series received a focused independent review at b0bd786;
+its follow-up result and repair are recorded below.
+
+## Malformed-URL follow-up
+
+The focused re-review completed all 17 changed files and 29 patch hunks. It found
+one parser-error bypass: request kinds other than url accepted malformed URLs
+with credentials because parsing failed before credential validation. The author
+approved the repair. URL-shaped parse failures now reject across all five request
+kinds, including pasted whitespace/control forms. Ordinary references and safe
+links retain exact submitted values. New complete-note fixtures assert rejection
+without echoing credential-bearing references.
+
+Verification: all 170 tests pass in 13 files, lint passes, all workspace typechecks
+pass and schema drift checks pass. The generated schema is unchanged because the
+repair concerns semantic URL validation. No author decisions changed, and no push
+occurred. This follow-up is a single atomic local fix commit. A fresh-context
+review after this latest repair has not run.
